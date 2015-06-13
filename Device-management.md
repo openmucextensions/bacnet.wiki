@@ -1,5 +1,9 @@
 ### Adding the driver
+To add the BACnet driver, choose the **Add new driver configuration...** in the webbased user interface. The driver identifier for the BACnet driver is **bacnet**.
+
 ![Add driver screenshot](images/add_driver.png)
+
+After the driver has been added, a device scan can be started.
 
 ### Device address
 BACnet devices must have a unique instance number within a network. This instance number is used as device address in OpenMUC. Also, the BACnet driver itself (and therefore OpenMUC) must have a device instance number. This instance number is generated automatically, the first default value is 10000. Each time a new local BACnet device is created (e.g. when performing a device scan at different IP network ports), the value for the instance number is increased by one. Optionally, the local device instance number can be passed using the OpenMUC settings when scanning for devices or connecting to a device.
