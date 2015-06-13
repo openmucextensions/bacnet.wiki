@@ -9,3 +9,6 @@ Scanning for channels adds all BACnet objects of the remote device with the foll
 * Analog, binary and multistate output
 
 Output und value objects are commandable and therefore are readable and writable, input objects are only readable.
+
+### Sampling or listening
+After one or mopre channels have been added, sampling or listening must be configured to receive values. Sampling means that the value is retieved in a fixed interval (e.g. every secound). Listening means that the object inform OpenMUC in case of value changes (change of value, COV).
