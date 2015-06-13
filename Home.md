@@ -1,5 +1,7 @@
-Welcome to the bacnet wiki!
+Welcome to the OpenMUC BACnet/IP driver wiki!
 
-| Manual | bacnet4J | Roadmap |
+Please select a topic:
+
+|  | bacnet4J | Roadmap |
 |--------|----------|---------|
 | ![Documentation](wiki/images/doc_icon.png) | ![bacnet4J](wiki/images/gear_icon.png) | ![Roadmap](wiki/images/idea_icon.png) |
