@@ -22,3 +22,7 @@ The follwoing table shows the valid property keys for driver connections:
 | instanceNumber | The instance number of the local device | 10000 or higher |
 
 The settings string may be empty or may contain one or more properties in any order. Additional property key (which are not listed in the table above) will be ignored. Note that setting the right IP network number, which must be the same as of the remote devices, must be set in order to enable communication. When using the OpenMUC device discovery (e.g. from the OpenMUC webbased user interface) will automatically set the right IP network port after scanning. During the scan, all ports between 0xBAC0 and 0xBACF will be scanned.
+
+The following example shows a setting string with the default values:
+
+`broadcastIP=255.255.255.255;localBindAddress=0.0.0.0;port=0xBAC0;instanceNumber=10000`
