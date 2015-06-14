@@ -1,0 +1,16 @@
+After a local device has been created (see [this](Creating-a-local-BACnet-device) page), remote device handles can be obtained. If the IP address and device instance number of the remote device is already known, the `findRemoteDevice()` method of the local device instance can be used to get the handle:
+
+```java
+String remoteDeviceIpAddress = "10.0.0.1";	// example IP address
+int port = IpNetwork.DEFAULT_PORT;			// port 0xBAC0
+int remoteDeviceIdentifier = 2138113;		// example device instance number
+        
+RemoteDevice remoteDevice = localDevice.findRemoteDevice(new Address(remoteDeviceIpAddress, port), null, remoteDeviceIdentifier);     
+```
+It's also possible to search for remote devices in the current IP network by sending a broadcast WhoIs message. If a remote device receives this message, it answers with an iAm response message. The response messages are collected from the local device instance and can be retrieved by using the `getRemoteDevices()` method. The following snippet shows how to send the broadcast and how to retrive the response results:
+
+```java
+localDevice.sendGlobalBroadcast(new WhoIsRequest());
+Thread.sleep(1*1000);	// wait a bit to collect the response messages
+List<RemoteDevice> devices = localDevice.getRemoteDevices();
+```
