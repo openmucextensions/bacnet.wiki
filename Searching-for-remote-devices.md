@@ -20,4 +20,13 @@ To retrieve more information from the remote device (like a description), bacnet
 RequestUtils.getExtendedDeviceInformation(localDevice, remoteDevice);
 System.out.println(remoteDevice.getName());
 ```
-It is also possible to add a listener to the local device instance that will be informed on new iAm messages received. Therefore, bacnet4J provides the `DeviceEventListener` interface and a `DeviceEventAdapter` implementation to easy the handling.
+It is also possible to add a listener to the local device instance that will be informed on new iAm messages received. Therefore, bacnet4J provides the `DeviceEventListener` interface and a `DeviceEventAdapter` implementation to simplify the handling. The following example shows the relevant method of the interface and how to add the listener to the local device instance:
+
+```java
+localDevice.getEventHandler().addListener(new DeviceEventListener() {		
+	@Override
+	public void iAmReceived(RemoteDevice device) {
+		// TODO Auto-generated method stub			
+	}
+});
+```
