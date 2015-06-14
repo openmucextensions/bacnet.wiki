@@ -3,3 +3,5 @@ BACnet objects provided by the local or remote device instances are identified w
 ```java
 List<ObjectIdentifier> oids = ((SequenceOf<ObjectIdentifier>) RequestUtils.sendReadPropertyAllowNull(localDevice, remoteDevice, remoteDevice.getObjectIdentifier(), PropertyIdentifier.objectList)).getValues();
 ```
+
+Back to [bacnet4J](bacnet4J) page
