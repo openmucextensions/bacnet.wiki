@@ -14,3 +14,10 @@ localDevice.sendGlobalBroadcast(new WhoIsRequest());
 Thread.sleep(1*1000);	// wait a bit to collect the response messages
 List<RemoteDevice> devices = localDevice.getRemoteDevices();
 ```
+To retrieve more information from the remote device (like a description), bacnet4J offers a static utility method. The infomation will be stored in the remote device instance:
+
+```java
+RequestUtils.getExtendedDeviceInformation(localDevice, remoteDevice);
+System.out.println(remoteDevice.getName());
+```
+It is also possible to add a listener to the local device instance that will be informed on new iAm messages received. Therefore, bacnet4J provides the `DeviceEventListener` interface and a `DeviceEventAdapter` implementation to easy the handling.
