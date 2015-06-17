@@ -1,14 +1,1 @@
-### Clone the repository
-Clone the repository by using one of the options offered by GitHub:
-
-![Clone repository](images/clone.png)
-
-As shown in the screenshot, the source files can also be downloaded as ZIP file.
-### Build the driver
-To build the driver, [Gradle](https://gradle.org/) must be installed on your system. To check your Gradle installation, execute `gradle -version` in a command window. To build the driver, simply execute the following command:
-
-`gradle build`
-
-The driver jar file will be build and can be found in the build subdirectory afterwards.
-### Install in OpenMUC
-To install the driver, copy it into the `bundles` subdirectory of the OpenMUC installation.
+This project contains a Gradle build file (for more information about Gradle visit https://gradle.org/). Gradle supports multi-project builds, which means that the build file is subdivided into parts. The main build file contains dependencies and tasks for all subprojects, while the build files of each subporject contains further specific dependencies and tasks. As the OpenMUC framework uses Gradle multi-project build, this project contains only a subproject build file.
