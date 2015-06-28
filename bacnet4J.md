@@ -1,4 +1,4 @@
-This part of the wiki shows some [bacnet4J](http://sourceforge.net/projects/bacnet4j/?source=navbar) concepts, because the documentation of the library is very poor. The library version used in the BACnet driver is bacnet4J 1.3.
+This part of the wiki shows some [bacnet4J](http://sourceforge.net/projects/bacnet4j/?source=navbar) concepts as an extension to the provided examples that ship with the source code of the library. The library version used in the BACnet driver is bacnet4J 1.3.
 
 * [[Creating a local BACnet device]]
 * [[Searching for remote devices]]
