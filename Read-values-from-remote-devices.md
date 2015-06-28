@@ -31,3 +31,5 @@ for (ObjectIdentifier objectIdentifier : oids) {
 ```
 
 In the example above, the object identifiers are stored in a list instance named `oids`. In the first for-each loop, all objects are added to the `PropertyReferences` instance. The property to read from each object is present value in the example. Afterwards, the read request is performed returning a `PropertyValues` instance. The second for-each loop prints all values to `System.out`, just to show how to access the values.
+
+Back to [bacnet4J](bacnet4J) page
