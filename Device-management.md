@@ -22,7 +22,13 @@ The follwoing table shows the valid property keys for driver connections:
 | localInstanceNumber | The instance number of the local device | 10000 or higher |
 | remoteDevicePort | The UDP port number of the remote device | | 
 
-The settings string may be empty or may contain one or more properties in any order. Additional property key (which are not listed in the table above) will be ignored. Note that setting the right IP network number, which must be the same as of the remote devices, must be set in order to enable communication. When using the OpenMUC device discovery (e.g. from the OpenMUC webbased user interface) will automatically set the right IP network port after scanning. During the scan, all ports between 0xBAC0 and 0xBACF will be scanned.
+The settings string may be empty or may contain one or more properties in any order. Additional property key (which are not listed in the table above) will be ignored. Note that setting the right IP network number, which must be the same as of the remote devices, must be set in order to enable communication. When using the OpenMUC device discovery (e.g. from the OpenMUC webbased user interface) will automatically set the right IP network port after scanning. During the scan, all ports between 0xBAC0 and 0xBACF will be scanned. The following properties can be used for scanning:
+
+| Property key | Description | Default value |
+|--------------|----------------------------|-----------------|
+| discoverySleepTime  | Sleep time to wait for discovery responses during scan (in ms) | 2000 |
+| scanPort | Single UDP port for scanning | (default all ports between 0xBAC0 and 0xBACF will be scanned) |
+
 
 The following example shows a setting string with the default values:
 
