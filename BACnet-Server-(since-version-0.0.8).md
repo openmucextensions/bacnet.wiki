@@ -31,6 +31,9 @@ At the moment, the following BACnet ObjectTypes are supported:
 #### Change Of Value
 Change-of-value subscription by other BACnet clients is supported. The thresholds for notification are currently hard-coded and set to `1.0` for floating-point types. Boolean-types send a notification on every state change.
 
+#### Properties
+The BACnet server implementation supports the read/write of other properties than `presentValue`. As default, channels mapped to the `presentValue` property of the created BACnet object are created, but in addition it is possible to add further channels for other properties.
+
 #### Scan
 Scan for channels is not supported at the moment.
 
@@ -41,9 +44,14 @@ To create a BACnet object server, the device must have set the setting `isServer
 #### Channel configuration
 The channel address is used as BACnet object name.
 
-At the moment the object property is set to `presentValue`. So all values written to the channel are presented in the `presentValue` property.
+Since version 0.0.9, any property of the served BACnet objects can be written. So depending on the channel configuration, the channel values are mapped to either the `presentValue` (which is the default) or any other property value.
 
-The unit and the object type an be configured using the `unit` tag in the channels configuration. The syntax is `objectType;unit`. Misconfiguration will be reported in the log (including possible values for configuration).
+For `presentValue` properties, the unit and the object type can be configured using the `unit` tag in the channels configuration. The syntax is `objectType;unit`. Misconfiguration will be reported in the log (including possible values for configuration).
+
+Other properties besides `presentValue` are addressed in the `channelAddress`, separated by the `#` sign (e.g. `L'Float1#outOfService`). Other settings like `unit` are ignored. Note that the type of the property-value may not correspond with the type of the `presentValue` (e.g. if `presentValue` is a floating-point number, `outOfService` of the same object is a boolean).
+BACnet objects will only be created for channels mapped to the `presentValue` property. Channels for other properties will "reuse" the existing BACnet object. So it is important, that the channel for `presentValue` must be present in the configuration in order to address additional channels.
+
+The name of the property has to match the definition in BACnet4J's `PropertyIdentifier` class.
 
 #### Example
 ```xml
@@ -65,6 +73,9 @@ The unit and the object type an be configured using the `unit` tag in the channe
         <channel id="BoolWert1">
             <channelAddress>L'Bool1</channelAddress>
             <unit>binaryValue;noUnits</unit>
+        </channel>
+        <channel id="BoolWert1_OOS">
+            <channelAddress>L'Bool1#outOfService</channelAddress>
         </channel>
     </device>
 </driver>
