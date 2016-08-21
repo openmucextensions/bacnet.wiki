@@ -1,4 +1,4 @@
-Depending on the BACnet object type and the related OpenMUC configuration, BACnet objects may be read and written after a connection has been established.
+Depending on the BACnet object type and the related OpenMUC configuration, BACnet objects may be read and written after a connection has been established. This documentation is related to remote devices. When reading or writing values from/to a local BACnet server, please go to [this wiki page](https://github.com/openmucextensions/bacnet/wiki/BACnet-Server-(since-version-0.0.8)).
 
 ## Reading values
 The BACnet driver reads one or more values from a remote devices. BACnet's `ReadPropertyMultiple` functionality will be used automatically, if the remote device supports this feature. The driver reads the `Present Value` property of the BACnet object. The timestamp returned with a reading will be built using the system clock of the local device (current time when reading). If multiple values will be read at once, all readings have the same timestamp (independent from multiple or single BACnet reading).
