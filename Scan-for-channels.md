@@ -5,12 +5,17 @@ Each of the supported BACnet objects provides an object name that will be used a
 ## Supported BACnet objects
 The following BACnet object types are supported:
 
-* Analog Input
-* Analog Output
-* Analog Value
-* Binary Input
-* Binary Output
-* Binary Value
-* Multistate Input
-* Multistate Output
-* Multistate Value
+| Object | OpenMUC value type | value length | readable | writeable* |
+| :---- | :---- | :---- | :---- | :---- |
+| Analog Input | float | not specified | yes | no |
+| Analog Output | float | not specified | yes | yes |
+| Analog Value | float | not specified | yes | yes |
+| Binary Input | boolean | not specified | yes | no |
+| Binary Output | boolean | not specified | yes | yes |
+| Binary Value | boolean | not specified | yes | yes |
+| Multistate Input | integer | not specified | yes | no |
+| Multistate Output | integer | not specified | yes | yes |
+| Multistate Value | integer | not specified | yes | yes |
+
+_\* the BACnet write priority can be set globally per remote device_
+
