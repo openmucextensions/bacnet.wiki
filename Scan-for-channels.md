@@ -1,5 +1,7 @@
 After a remote device has been connected, all provided channels (BACnet objects) of the device may be obtained using BACnet's discovery functionality. The driver filters a list of supported BACnet objects as shown in the list below.
 
+**Scanning for channels currently is not supported for local BACnet servers (isServer property in device configuration is `true`).**
+
 Each of the supported BACnet objects provides an object name that will be used as channel address as well as a shot description of the object, that will be taken as channel description.
 
 ## Supported BACnet objects
