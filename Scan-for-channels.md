@@ -21,3 +21,5 @@ The following BACnet object types are supported:
 
 _\* the BACnet write priority can be set globally per remote device_
 
+## Settings
+Currently, no settings are supported when performing a channel scan.
