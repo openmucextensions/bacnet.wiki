@@ -1,4 +1,4 @@
-After a remote device has been connected, all provided channels (BACnet objects) of the device may be obtained using BACnet's discovery functionality. The driver filters a list of supported BACnet objects as shown in the list below.
+After a remote device has been connected, all supported channels (BACnet objects) of the device may be obtained using BACnet's discovery functionality.
 
 **Scanning for channels currently is not supported for local BACnet servers (isServer property in device configuration is `true`).**
 
@@ -7,19 +7,7 @@ Each of the supported BACnet objects provides an object name that will be used a
 ## Supported BACnet objects
 The following BACnet object types are supported:
 
-| Object | OpenMUC value type | value length | readable | writeable* |
-| :---- | :---- | :---- | :---- | :---- |
-| Analog Input | float | not specified | yes | no |
-| Analog Output | float | not specified | yes | yes |
-| Analog Value | float | not specified | yes | yes |
-| Binary Input | boolean | not specified | yes | no |
-| Binary Output | boolean | not specified | yes | yes |
-| Binary Value | boolean | not specified | yes | yes |
-| Multistate Input | integer | not specified | yes | no |
-| Multistate Output | integer | not specified | yes | yes |
-| Multistate Value | integer | not specified | yes | yes |
-
-_\* the BACnet write priority can be set globally per remote device_
+Access Door, Accumulator, Analog Input, Analog Output, Analog Value, Averaging, Binary Input, Binary Output, Binary Value, Calendar, Command, Event Enrollment, Event Log, File, Group, Life Safety Point, Life Safety Zone, Load Control, Loop, Multistate Input, Multistate Output, Multistate Value, Notification Class, Program, Pulse Converter, Schedule, Structured View, Trend log, Trend log multiple
 
 ## Settings
 Currently, no settings are supported when performing a channel scan.
