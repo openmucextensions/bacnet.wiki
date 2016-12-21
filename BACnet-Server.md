@@ -81,7 +81,7 @@ The name of the property has to match the definition in BACnet4J's `PropertyIden
         <channel id="MultistateWert1">
             <channelAddress>L'Multistate1</channelAddress>
             <unit>multiStateValue;noUnits;off,nt,ht</unit>
-            <description>Betriebsmodus (0=Off/1=NT/2=HT)</description>
+            <description>Betriebsmodus (1=Off/2=NT/3=HT)</description>
         </channel>
     </device>
 </driver>
