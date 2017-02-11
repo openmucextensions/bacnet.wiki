@@ -10,4 +10,7 @@ The following BACnet object types are supported:
 Access Door, Accumulator, Analog Input, Analog Output, Analog Value, Averaging, Binary Input, Binary Output, Binary Value, Calendar, Command, Event Enrollment, Event Log, File, Group, Life Safety Point, Life Safety Zone, Load Control, Loop, Multistate Input, Multistate Output, Multistate Value, Notification Class, Program, Pulse Converter, Schedule, Structured View, Trend log, Trend log multiple
 
 ## Settings
-Currently, no settings are supported when performing a channel scan.
+When performing a channel scan without any settings specified, the scan returns the BACnet objects that match the BACnet object types listed above. Additionaly, other channel lists may be retrieved by specifiying the settings string.
+
+### parameterlist
+When passing the string `parameterlist` as setting, the channel scan returns a list of all BACnet parameters. The meta field of the channel scan result also contains additional information like the current value of the parameter and the related unit.
