@@ -18,5 +18,6 @@ The following settings may be applied when connecting to a device:
 | localInstanceNumber | the instance number of the local device between 0 and 4194302* | auto-increment number starting from 10000 |
 | isServer | if set to `true`, the local device is set as server that provides BACnet objects | `false` |
 | writePriority | BACnet priority when writing a value between 1 and 16 | lowest priority (below 16) |
+| timeSync | if set to `true`, other BACnet devices in the local broadcast domain will be synchronized to the local system time every 24 hours | false |
 
 _\* if a local device for the specified local device port already exists, the local device instance number configured in the settings string will be ignored_
