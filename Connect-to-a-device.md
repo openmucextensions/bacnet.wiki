@@ -21,3 +21,8 @@ The following settings may be applied when connecting to a device:
 | timeSync | if set to `true`, other BACnet devices in the local broadcast domain will be synchronized to the local system time every 24 hours | false |
 
 _\* if a local device for the specified local device port already exists, the local device instance number configured in the settings string will be ignored_
+
+## Time synchronization
+Time synchronization can be activated by using the `timeSync` setting while connecting to a device. If activated, the related local device sends a BACnet time synchronization broadcast message with the local system time at startup and every 24 hours afterwards. This means, all other BACnet devices in the local broadcast domain will be synchronized to the local system time (assuming that they support the time synchronization service).
+
+Time synchronization will be started immediately after connecting to a local or remote device. As different remote devices in a single network are using the same local device, time synchronization starts if the `timeSync` property is set to true at least in one device configuration. The service will be stopped when the local device gets terminated, thus when all local and remote connections will be closed.
